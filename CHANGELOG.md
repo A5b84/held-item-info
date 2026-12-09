@@ -1,6 +1,14 @@
 # Changelog
 
-## [1.9.3](https://github.com/A5b84/dark-loading-screen/releases/tag/v1.9.3) (26.3+)
+## Unreleased
+
+- Enchanted Books and similar items now always show all stored enchantments independently of the enchantment filters
+  configuration option.
+- Fixed containers tooltips showing their contents in `<item> x <count>` format rather than `<count> x <item>` like
+  vanilla tooltips.
+- Fixed a crash when setting the 'Max lines' options to 0 (#52).
+
+## [1.9.3](https://github.com/A5b84/dark-loading-screen/releases/tag/v1.9.3) (26.3)
 
 - Fixed sign tooltips not working in 26.3.
 
