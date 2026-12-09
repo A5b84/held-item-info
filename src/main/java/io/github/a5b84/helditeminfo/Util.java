@@ -43,13 +43,15 @@ public final class Util {
 
   public static boolean isBlank(FormattedText visitable) {
     return visitable
-        .visit(asString -> {
-          if (asString.isBlank()) {
-            return Optional.empty();
-          } else {
-            return Optional.of(Unit.INSTANCE);
-          }
-        })
+        .visit(
+            asString -> {
+              if (asString.isBlank()) {
+                return Optional.empty();
+              } else {
+                return Optional.of(Unit.INSTANCE);
+              }
+            },
+            Unit.INSTANCE)
         .isEmpty();
   }
 
@@ -121,7 +123,7 @@ public final class Util {
     // Convert and truncate
     List<MutableComponent> lines = new ArrayList<>(maxLines);
     for (FormattedText visitable : strings) {
-      lines.add(Component.literal(visitable.getString()));
+      lines.add(Component.literal(visitable.getString(Integer.MAX_VALUE)));
 
       if (lines.size() >= maxLines) {
         if (strings.size() > maxLines) {

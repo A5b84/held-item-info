@@ -9,7 +9,6 @@ import io.github.a5b84.helditeminfo.config.HeldItemInfoConfig;
 import java.util.Collections;
 import java.util.List;
 import net.minecraft.SharedConstants;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -94,6 +93,10 @@ public abstract class HudMixin {
       int textY,
       int textWidth,
       int textColor) {
+    if (tooltip.isEmpty()) {
+      return;
+    }
+
     int lineHeight = config.lineHeight();
 
     textY -=
@@ -198,8 +201,7 @@ public abstract class HudMixin {
               value = "INVOKE",
               target =
                   "Lnet/minecraft/client/gui/GuiGraphicsExtractor;textWithBackdrop(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIII)V"))
-  private void onExtractOverlayMessage(
-      GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+  private void onExtractOverlayMessage(GuiGraphicsExtractor graphics, CallbackInfo ci) {
     if (config.preventOverlap() && lastTooltipY >= 0) {
       int tooltipYOffset = graphics.guiHeight() - lastTooltipY;
       int difference = VANILLA_TOOLTIP_Y_OFFSET - tooltipYOffset;

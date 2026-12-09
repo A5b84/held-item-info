@@ -3,7 +3,6 @@ package io.github.a5b84.helditeminfo.mixin;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.sugar.Local;
 import io.github.a5b84.helditeminfo.HeldItemTooltipContext;
-import java.awt.*;
 import java.util.Set;
 import java.util.function.Consumer;
 import net.minecraft.core.Holder;
