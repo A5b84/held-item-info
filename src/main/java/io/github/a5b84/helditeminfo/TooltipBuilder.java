@@ -164,7 +164,7 @@ public class TooltipBuilder {
   }
 
   public List<Component> build() {
-    if (realSize > config.maxLines() && config.showHiddenLinesCount()) {
+    if (realSize > config.maxLines() && config.showHiddenLinesCount() && config.maxLines() > 0) {
       Component moreText =
           Component.translatable("item.container.more_items", realSize - config.maxLines() + 1)
               .withStyle(DEFAULT_COLOR, ChatFormatting.ITALIC);

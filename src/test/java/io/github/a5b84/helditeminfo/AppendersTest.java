@@ -13,7 +13,6 @@ import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 import net.minecraft.ChatFormatting;
-import net.minecraft.SharedConstants;
 import net.minecraft.client.StringSplitter;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -32,7 +31,6 @@ import net.minecraft.network.chat.TextColor;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.references.ItemIds;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.server.Bootstrap;
 import net.minecraft.server.network.Filterable;
 import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.util.ProblemReporter;
@@ -76,11 +74,13 @@ import net.minecraft.world.level.storage.TagValueOutput;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Named;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.Mockito;
 
+@ExtendWith(BootstrapExtension.class)
 class AppendersTest {
 
   private static HolderLookup.@Nullable Provider lookupProvider;
@@ -88,8 +88,6 @@ class AppendersTest {
 
   @BeforeAll
   public static void setup() {
-    SharedConstants.tryDetectVersion();
-    Bootstrap.bootStrap();
     lookupProvider = spyLookupProvider(VanillaRegistries.createWorldLookup());
     BuiltInRegistries.DATA_COMPONENT_INITIALIZERS
         .build(lookupProvider)
