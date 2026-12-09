@@ -1,5 +1,5 @@
 {
-	"modmenu.descriptionTranslation.held-item-info": "一款适用于 Fabric / Quilt 的客户端模组，可在物品名称下方显示该手持物品的相关信息（如附魔等）。"
+	"modmenu.descriptionTranslation.held-item-info": "在物品名称下方显示手持物品的相关信息",
 	"held_item_info.tooltip.sign_side_separator": "-------",
 	"text.autoconfig.held-item-info.title": "Held Item Info 设置",
 	"text.autoconfig.held-item-info.category.default": "通用设置",
