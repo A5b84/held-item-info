@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.9.5](https://github.com/A5b84/dark-loading-screen/releases/tag/v1.9.5) (26.4+)
+
+- Fixed a crash on startup when Cloth Config is not installed (#55).
+
 ## [1.9.4](https://github.com/A5b84/dark-loading-screen/releases/tag/v1.9.4) (26.4+)
 
 - Updated to 26.4.
