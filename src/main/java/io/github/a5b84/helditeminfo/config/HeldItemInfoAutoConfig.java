@@ -1,10 +1,10 @@
 package io.github.a5b84.helditeminfo.config;
 
-import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import io.github.a5b84.helditeminfo.HeldItemInfo;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Function;
 import me.shedaniel.autoconfig.AutoConfig;
 import me.shedaniel.autoconfig.AutoConfigClient;
 import me.shedaniel.autoconfig.ConfigData;
@@ -13,8 +13,10 @@ import me.shedaniel.autoconfig.annotation.Config;
 import me.shedaniel.autoconfig.annotation.ConfigEntry;
 import me.shedaniel.autoconfig.serializer.GsonConfigSerializer;
 import net.minecraft.IdentifierException;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionResult;
+import org.jspecify.annotations.Nullable;
 
 /** Config class for use with AutoConfig. */
 @SuppressWarnings({"FieldMayBeFinal", "CanBeFinal"})
@@ -310,7 +312,7 @@ public class HeldItemInfoAutoConfig extends HeldItemInfoConfig implements Config
   }
 
   @SuppressWarnings("unused") // Used through reflection
-  public static ConfigScreenFactory<?> getConfigScreenFactory() {
+  public static Function<@Nullable Screen, Screen> getConfigScreenFactory() {
     return parent -> AutoConfigClient.getConfigScreen(HeldItemInfoAutoConfig.class, parent).get();
   }
 }
